@@ -1,0 +1,264 @@
+
+/* 基本設定 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f8f3f4;
+    color: #493c40;
+    font-family: "Helvetica Neue", "Yu Gothic", sans-serif;
+    text-align: center;
+}
+
+
+/* ヘッダー */
+
+header {
+    padding: 60px 20px 30px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a18b92;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.description {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+#today {
+    font-size: 12px;
+    color: #a18b92;
+    margin-top: 25px;
+}
+
+
+/* イベントメニュー */
+
+.event-menu {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.event-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #e5dce0;
+    padding: 15px 5px;
+    color: #a18b92;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.event-btn.active {
+    color: #493c40;
+    border-bottom: 2px solid #bb758d;
+}
+
+.event-btn:hover {
+    color: #493c40;
+}
+
+
+/* メイン */
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+
+/* カード共通 */
+
+.card {
+    display: none;
+    padding: 50px 20px;
+    border-radius: 15px;
+}
+
+.card.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.symbol {
+    font-size: 45px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 28px;
+    margin: 15px 0 10px;
+}
+
+.date {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* カウントダウン */
+
+.countdown {
+    margin-top: 35px;
+}
+
+.number {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 15vw, 100px);
+    line-height: 1.2;
+}
+
+.number.status {
+    font-size: clamp(35px, 8vw, 60px);
+}
+
+.unit {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 10px;
+}
+
+
+/* シークレットボタン */
+
+.reveal-btn {
+    display: block;
+    margin: 35px auto 0;
+    padding: 14px 28px;
+    background-color: #ffffff;
+    color: inherit;
+    border: none;
+    border-radius: 50px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reveal-btn:hover {
+    opacity: 0.7;
+}
+
+
+/* バレンタイン */
+
+.valentine {
+    background-color: #f9e7ed;
+    color: #ad6c83;
+}
+
+
+/* クリスマス */
+
+.christmas {
+    background-color: #e8eeea;
+    color: #526e60;
+}
+
+
+/* 2027年の最終日 */
+
+.lastday {
+    background-color: #f2ece0;
+    color: #927749;
+}
+
+
+/* フェードイン */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* 数字を表示するアニメーション */
+
+.card.revealed .countdown {
+    animation: revealNumber 0.6s ease;
+}
+
+@keyframes revealNumber {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* フッター */
+
+footer {
+    padding: 20px 20px 40px;
+    color: #a18b92;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* スマートフォン対応 */
+
+@media (max-width: 701px) {
+
+    header {
+        padding-top: 45px;
+    }
+
+    .event-menu {
+        gap: 5px;
+    }
+
+    .event-btn {
+        font-size: 14px;
+    }
+
+    .card {
+        padding: 40px 15px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+}

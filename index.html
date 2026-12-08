@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown 2027</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+
+    <header>
+
+        <p class="subtitle">LOOKING FORWARD TO</p>
+
+        <h1>Countdown 2027</h1>
+
+        <p class="description">
+            特別な日まで、あと何日？
+        </p>
+
+        <p id="today"></p>
+
+    </header>
+
+
+    <!-- イベントメニュー -->
+
+    <nav class="event-menu">
+
+        <button type="button" class="event-btn active"
+            data-event="valentine">
+            Valentine
+        </button>
+
+        <button type="button" class="event-btn"
+            data-event="christmas">
+            Christmas
+        </button>
+
+        <button type="button" class="event-btn"
+            data-event="lastday">
+            Last Day
+        </button>
+
+    </nav>
+
+
+    <main>
+
+        <!-- バレンタインデー -->
+
+        <section class="card valentine active">
+
+            <div class="symbol">♡</div>
+
+            <h2>Valentine’s Day</h2>
+
+            <p class="date">2027.02.14</p>
+
+            <div class="countdown">
+
+                <span id="valentine" class="number">???</span>
+
+                <span class="unit">DAYS LEFT</span>
+
+            </div>
+
+            <button type="button" class="reveal-btn">
+                Reveal Countdown
+            </button>
+
+        </section>
+
+
+        <!-- クリスマス -->
+
+        <section class="card christmas">
+
+            <div class="symbol">☆</div>
+
+            <h2>Christmas Day</h2>
+
+            <p class="date">2027.12.25</p>
+
+            <div class="countdown">
+
+                <span id="christmas" class="number">???</span>
+
+                <span class="unit">DAYS LEFT</span>
+
+            </div>
+
+            <button type="button" class="reveal-btn">
+                Reveal Countdown
+            </button>
+
+        </section>
+
+
+        <!-- 2027年の最終日 -->
+
+        <section class="card lastday">
+
+            <div class="symbol">✧</div>
+
+            <h2>Last Day of 2027</h2>
+
+            <p class="date">2027.12.31</p>
+
+            <div class="countdown">
+
+                <span id="lastday" class="number">???</span>
+
+                <span class="unit">DAYS LEFT</span>
+
+            </div>
+
+            <button type="button" class="reveal-btn">
+                Reveal Countdown
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- フッター -->
+
+    <footer>
+
+        <p>©︎ Make every day count</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
