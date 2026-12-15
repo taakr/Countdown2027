@@ -58,6 +58,7 @@ h1 {
 
 .event-btn {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     border-bottom: 2px solid #e5dce0;
@@ -65,6 +66,7 @@ h1 {
     color: #a18b92;
     font-family: Georgia, serif;
     font-size: 16px;
+    white-space: nowrap;
     cursor: pointer;
     transition: 0.3s;
 }
@@ -129,6 +131,7 @@ h2 {
     font-family: Georgia, serif;
     font-size: clamp(45px, 15vw, 100px);
     line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 .number.status {
@@ -164,6 +167,14 @@ h2 {
 }
 
 
+/* ボタンが押せない状態 */
+
+.reveal-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
 /* バレンタイン */
 
 .valentine {
@@ -185,6 +196,47 @@ h2 {
 .lastday {
     background-color: #f2ece0;
     color: #927749;
+}
+
+
+/* 自由に日付を設定 */
+
+.custom {
+    background-color: #e9e6f2;
+    color: #807397;
+}
+
+.custom-description {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 15px 0;
+}
+
+
+/* 日付入力欄 */
+
+.date-input {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    margin: 20px auto 0;
+    padding: 12px 15px;
+    background-color: #ffffff;
+    color: #807397;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.date-input:focus {
+    outline: none;
+    border-color: #807397;
 }
 
 
@@ -250,7 +302,8 @@ footer {
     }
 
     .event-btn {
-        font-size: 14px;
+        font-size: clamp(11px, 3.5vw, 14px);
+        padding: 15px 2px;
     }
 
     .card {

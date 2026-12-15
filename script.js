@@ -4,6 +4,12 @@ const cards = document.querySelectorAll(".card");
 const revealButtons = document.querySelectorAll(".reveal-btn");
 
 
+// 自由に設定する日付の要素を取得
+
+const customDate = document.getElementById("custom-date");
+const customReveal = document.getElementById("custom-reveal");
+
+
 // カウントダウンを計算する関数
 
 function countdown(id, year, month, day) {
@@ -21,12 +27,14 @@ function countdown(id, year, month, day) {
 
     // イベントの日付
 
-    const target = Date.UTC(year, month - 1, day);
+    const target = new Date(0);
+
+    target.setUTCFullYear(year, month - 1, day);
 
 
     // 残り日数を計算
 
-    const difference = target - today;
+    const difference = target.getTime() - today;
 
     const days = Math.ceil(
         difference / (1000 * 60 * 60 * 24)
@@ -86,6 +94,67 @@ function countdown(id, year, month, day) {
 }
 
 
+// 自由に設定した日付のカウントダウン
+
+function updateCustomCountdown() {
+
+    // 入力された日付を取得
+
+    const selectedDate = customDate.value;
+
+
+    // 日付が入力されている場合
+
+    if (selectedDate !== "" && customDate.validity.valid) {
+
+        // 日付を年・月・日に分ける
+
+        const dateParts = selectedDate.split("-");
+
+        const year = Number(dateParts[0]);
+        const month = Number(dateParts[1]);
+        const day = Number(dateParts[2]);
+
+
+        // ボタンを押せるようにする
+
+        customReveal.disabled = false;
+
+
+        // カウントダウンを計算
+
+        countdown("custom", year, month, day);
+
+    }
+
+
+    // 日付が入力されていない場合
+
+    else {
+
+        document.getElementById("custom").textContent = "???";
+
+        document.getElementById("custom")
+            .classList.remove("status");
+
+        document.querySelector(".custom .unit")
+            .textContent = "DAYS LEFT";
+
+        document.querySelector(".custom")
+            .classList.remove("revealed");
+
+        customReveal.textContent = "Reveal Countdown";
+
+
+        // ボタンを押せないようにする
+
+        customReveal.disabled = true;
+
+    }
+
+}
+
+
 // カウントダウンの表示を更新
 
 function updateCountdown() {
@@ -95,6 +164,11 @@ function updateCountdown() {
     countdown("christmas", 2027, 12, 25);
 
     countdown("lastday", 2027, 12, 31);
+
+
+    // 自由に設定した日付も更新
+
+    updateCustomCountdown();
 
 
     // 現在の日付を表示
@@ -198,6 +272,28 @@ revealButtons.forEach(button => {
         updateCountdown();
 
     });
+
+});
+
+
+// 自由に設定する日付が変更されたとき
+
+customDate.addEventListener("input", () => {
+
+    // シークレット状態に戻す
+
+    document.querySelector(".custom")
+        .classList.remove("revealed");
+
+
+    // ボタンの文字を元に戻す
+
+    customReveal.textContent = "Reveal Countdown";
+
+
+    // カウントダウンを更新
+
+    updateCountdown();
 
 });
 

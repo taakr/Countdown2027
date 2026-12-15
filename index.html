@@ -48,6 +48,11 @@
             Last Day
         </button>
 
+        <button type="button" class="event-btn"
+            data-event="custom">
+            Custom
+        </button>
+
     </nav>
 
 
@@ -122,6 +127,37 @@
             </div>
 
             <button type="button" class="reveal-btn">
+                Reveal Countdown
+            </button>
+
+        </section>
+
+
+        <!-- 自由に日付を設定 -->
+
+        <section class="card custom">
+
+            <div class="symbol">✳</div>
+
+            <h2>Your Special Day</h2>
+
+            <label for="custom-date" class="custom-description">
+                好きな日付を選んでください
+            </label>
+
+            <input type="date" id="custom-date"
+                class="date-input">
+
+            <div class="countdown">
+
+                <span id="custom" class="number">???</span>
+
+                <span class="unit">DAYS LEFT</span>
+
+            </div>
+
+            <button type="button" class="reveal-btn"
+                id="custom-reveal" disabled>
                 Reveal Countdown
             </button>
 
